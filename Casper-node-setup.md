@@ -105,3 +105,20 @@ Then transfer the archive with scp, and extract it as normal on the target path:
 tar -xvf <archive>.tar.bz2 
 ```
 I suggest to try with the single files rather than the whole directory
+
+
+## lvm commands
+[Ref: ](https://www.answertopia.com/ubuntu/adding-a-new-disk-to-an-ubuntu-volume-group-and-logical-volume/)
+extend lv
+```
+sudo lvextend -l +50%FREE /dev/ubuntu-vg/ubuntu-lv
+```
+See disk type
+```
+df -T /
+```
+Resize lv
+```
+sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+```
+
