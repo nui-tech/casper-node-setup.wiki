@@ -60,6 +60,9 @@ sudo /etc/casper/node_util.py start
 sudo tail -fn100 /var/log/casper/casper-node.log /var/log/casper/casper-node.stderr.log
 ```
 
+### 1_4_1 stuck? (Era 2599) -- here the fix
+[https://discord.com/channels/615596155992145953/808677389185843241/919061219925704705](https://discord.com/channels/615596155992145953/808677389185843241/919061219925704705)
+
 When you run the watch command, expect to see something like this:
 
 ```
