@@ -110,6 +110,11 @@ tar -xvf <archive>.tar.bz2
 I suggest to try with the single files rather than the whole directory
 
 
+## Transfer CSPR using the command line
+```
+casper-client transfer --node-address http://localhost:7777 --amount 2500000000 --target-account <PUBLIC_HEX_KEY> --payment-amount 10000 --secret-key <SECRET_KEY.PEM> --chain-name casper --id 1 --transfer-id 0
+```
+
 ## lvm commands
 [Ref: ](https://www.answertopia.com/ubuntu/adding-a-new-disk-to-an-ubuntu-volume-group-and-logical-volume/)
 extend lv
