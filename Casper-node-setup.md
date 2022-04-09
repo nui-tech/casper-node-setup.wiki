@@ -88,6 +88,44 @@ RPC: Ready
 
 If your `casper-node-launcher status` for not show active (running) with an increasing time, you are either not running or restarting. 
 
+
+## Bonding
+
+### Check balance
+```
+PUBLIC_KEY_HEX=$(sudo -u casper cat /etc/casper/validator_keys/public_key_hex)
+STATE_ROOT_HASH=$(casper-client get-state-root-hash --node-address http://127.0.0.1:7777 | jq -r '.result | .state_root_hash')
+PURSE_UREF=$(sudo -u casper casper-client query-state --node-address http://127.0.0.1:7777 --key "$PUBLIC_KEY_HEX" --state-root-hash "$STATE_ROOT_HASH" | jq -r '.result | .stored_value | .Account | .main_purse')
+casper-client get-balance --node-address http://127.0.0.1:7777 --purse-uref "$PURSE_UREF" --state-root-hash "$STATE_ROOT_HASH" | jq -r '.result | .balance_value'
+```
+
+### Send Bonding transaction
+```
+PUBLIC_KEY_HEX=$(sudo -u casper cat /etc/casper/validator_keys/public_key_hex)
+CHAIN_NAME=$(curl -s http://127.0.0.1:8888/status | jq -r '.chainspec_name')
+
+sudo -u casper casper-client put-deploy \
+    --chain-name "$CHAIN_NAME" \
+    --node-address "http://127.0.0.1:7777/" \
+    --secret-key "/etc/casper/validator_keys/secret_key.pem" \
+    --session-path "$HOME/casper-node/target/wasm32-unknown-unknown/release/add_bid.wasm" \
+    --payment-amount 3000000000 \
+    --gas-price=1 \
+    --session-arg=public_key:"public_key='$PUBLIC_KEY_HEX'" \
+    --session-arg=amount:"u512='1000000000000'" \
+    --session-arg=delegation_rate:"u8='01'"
+
+```
+`1000000000000` motes = 1,000 cspr
+
+### Transfer CSPR using the command line
+```
+casper-client transfer --node-address http://localhost:7777 --amount 2500000000 --target-account <PUBLIC_HEX_KEY> --payment-amount 10000 --secret-key <SECRET_KEY.PEM> --chain-name casper --id 1 --transfer-id 0
+```
+
+
+
+
 ## Monitor your node once it is up.
 
 Get a monitoring tool in place.  The community has created a few tools such as:
@@ -110,10 +148,7 @@ tar -xvf <archive>.tar.bz2
 I suggest to try with the single files rather than the whole directory
 
 
-## Transfer CSPR using the command line
-```
-casper-client transfer --node-address http://localhost:7777 --amount 2500000000 --target-account <PUBLIC_HEX_KEY> --payment-amount 10000 --secret-key <SECRET_KEY.PEM> --chain-name casper --id 1 --transfer-id 0
-```
+
 
 ## lvm commands
 [Ref: ](https://www.answertopia.com/ubuntu/adding-a-new-disk-to-an-ubuntu-volume-group-and-logical-volume/)
