@@ -1,6 +1,6 @@
 # casper-node-setup
 
-## Quck Settup lastest 1.4.4
+## Quck Settup lastest 1.4.6
 
 ### Clean up
 If you were running previous node on this box, this will clean up state If packages are not installed, the apt remove may give errors, this is not a problem
@@ -61,7 +61,19 @@ sudo tail -fn100 /var/log/casper/casper-node.log /var/log/casper/casper-node.std
 ```
 
 ### 1_4_1 stuck? (Era 2599) -- here the fix
-[https://discord.com/channels/615596155992145953/808677389185843241/919061219925704705](https://discord.com/channels/615596155992145953/808677389185843241/919061219925704705)
+
+If you are running 1_4_1 and stuck at the end of Era 2599, you may need to tell the node to go back into linear sync by adding a trusted hash to 1_4_1 config.
+
+ - Add 2e76f636b7781bc4e134cf9b0611c5c45350a9a1b54c2f9b26930d15709a1d84 as trusted_hash in /etc/casper/1_4_1/config.toml
+ - This will setup the node to linear sync to get past the stuck point
+ - `sudo systemctl restart casper-node-launcher`
+
+The node should start up and sync into Era 2600 and beyond.  Then it will pause and switch to run sync mode to the tip.
+
+IMPORTANT: Edit /etc/casper/1_4_1/config.toml again and comment out the trusted_hash line.  Otherwise your node will try to sync from here again if you restart.
+(You SHOULD NOT restart your node after the second edit.) 
+
+[https://discord.com/channels/615596155992145953/826983991898013739/905814713475162122](https://discord.com/channels/615596155992145953/826983991898013739/905814713475162122)
 
 When you run the watch command, expect to see something like this:
 
